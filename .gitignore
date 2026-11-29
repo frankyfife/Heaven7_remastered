@@ -1,0 +1,22 @@
+# build output and binaries (binaries are in the release, not in the repository)
+/build/
+/Heaven7Remaster.exe
+/remaster/
+*.obj
+*.pdb
+
+# videos and audio renders
+*.mkv
+*.mp4
+*.wav
+/hoerproben/
+
+# reverse engineering: project database and binary dumps
+/re/ghidra_proj/
+/re/out/*.exe
+/re/out/*.bin
+/re/out/*.log
+
+# local tooling
+/.claude/
+__pycache__/

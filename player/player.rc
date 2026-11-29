@@ -1,0 +1,44 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+1 RT_MANIFEST "app.manifest"
+
+IDD_LAUNCHER DIALOGEX 0, 0, 290, 336
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "Heaven Seven Remaster"
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Heaven Seven", IDC_TITLE, 16, 12, 258, 22, SS_NOPREFIX
+    LTEXT           "Exceed · Mekka & Symposium 2000 · the original engine, remastered", IDC_SUBTITLE, 16, 36, 258, 10, SS_NOPREFIX
+    CONTROL         "", -1, "Static", SS_ETCHEDHORZ, 16, 52, 258, 1
+
+    LTEXT           "Display", -1, 16, 66, 84, 10
+    COMBOBOX        IDC_DISPLAY, 104, 64, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Render resolution", -1, 16, 86, 84, 10
+    COMBOBOX        IDC_RES, 104, 84, 170, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Frame rate", -1, 16, 106, 84, 10
+    COMBOBOX        IDC_RATE, 104, 104, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Ray tracing", -1, 16, 126, 84, 10
+    COMBOBOX        IDC_RT, 104, 124, 170, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Shadows", -1, 16, 146, 84, 10
+    COMBOBOX        IDC_RTLIGHT, 104, 144, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Anti-aliasing", -1, 16, 166, 84, 10
+    COMBOBOX        IDC_AA, 104, 164, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Texture smoothing", -1, 16, 186, 84, 10
+    COMBOBOX        IDC_SMOOTH, 104, 184, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Glow", -1, 16, 206, 84, 10
+    COMBOBOX        IDC_GLOW, 104, 204, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "HDR output", -1, 16, 226, 84, 10
+    COMBOBOX        IDC_HDR, 104, 224, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Worker processes", -1, 16, 246, 84, 10
+    COMBOBOX        IDC_WORKERS, 104, 244, 170, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Sound", -1, 16, 266, 84, 10
+    COMBOBOX        IDC_AUDIO, 104, 264, 170, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "", IDC_STATUS, 16, 286, 258, 20, SS_NOPREFIX
+    DEFPUSHBUTTON   "Start", IDOK, 154, 312, 58, 15
+    PUSHBUTTON      "Quit", IDCANCEL, 216, 312, 58, 15
+END

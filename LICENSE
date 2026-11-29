@@ -1,0 +1,43 @@
+This repository contains two kinds of material.
+
+1. The original intro "Heaven Seven" by Exceed (2000)
+-----------------------------------------------------
+
+HEAVEN7W.EXE, FILE_ID.DIZ, H7INFO.SWF, everything under re/out (disassembly and
+decompilation of the original program) and the soundtrack in any form are the
+work of Exceed and its members. They are NOT covered by the dedication below.
+All rights remain with their authors. The files are included unchanged, for
+preservation and because the remaster cannot run without the original program.
+
+If you hold rights in the original and want it (or this whole repository)
+removed, open an issue or contact the repository owner through GitHub. It will
+be taken offline immediately, no questions asked.
+
+2. Everything else (host/, player/, tools/, the scripts in re/, docs/, this text)
+---------------------------------------------------------------------------------
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or distribute this
+software, either in source code form or as a compiled binary, for any purpose,
+commercial or non-commercial, and by any means.
+
+In jurisdictions that recognize copyright laws, the author or authors of this
+software dedicate any and all copyright interest in the software to the public
+domain. We make this dedication for the benefit of the public at large and to
+the detriment of our heirs and successors. We intend this dedication to be an
+overt act of relinquishment in perpetuity of all present and future rights to
+this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org>
+
+Note: host/h7glyphs.h holds the intro's letter shapes, redrawn from the Arial
+typeface as distance fields (see tools/make_glyphs.py). It contains no font
+software.

@@ -1,0 +1,171 @@
+{
+ "image_base": 4194304,
+ "size": 188416,
+ "load": 4198400,
+ "u_len": 173005,
+ "oep": 4200076,
+ "extrainfo": 172625,
+ "imports": [
+  {
+   "dll": "KERNEL32.DLL",
+   "funcs": [
+    {
+     "iat": 4255760,
+     "name": "GetCommandLineA"
+    },
+    {
+     "iat": 4255764,
+     "name": "GlobalFree"
+    },
+    {
+     "iat": 4255768,
+     "name": "CreateThread"
+    },
+    {
+     "iat": 4255772,
+     "name": "GetModuleHandleA"
+    },
+    {
+     "iat": 4255776,
+     "name": "LeaveCriticalSection"
+    },
+    {
+     "iat": 4255780,
+     "name": "ExitProcess"
+    },
+    {
+     "iat": 4255784,
+     "name": "InitializeCriticalSection"
+    },
+    {
+     "iat": 4255788,
+     "name": "SetThreadPriority"
+    },
+    {
+     "iat": 4255792,
+     "name": "EnterCriticalSection"
+    },
+    {
+     "iat": 4255796,
+     "name": "CloseHandle"
+    },
+    {
+     "iat": 4255800,
+     "name": "DeleteCriticalSection"
+    },
+    {
+     "iat": 4255804,
+     "name": "GlobalAlloc"
+    },
+    {
+     "iat": 4255808,
+     "name": "Sleep"
+    },
+    {
+     "iat": 4255812,
+     "name": "TerminateThread"
+    }
+   ]
+  },
+  {
+   "dll": "DDRAW.dll",
+   "funcs": [
+    {
+     "iat": 4255744,
+     "name": "DirectDrawCreate"
+    }
+   ]
+  },
+  {
+   "dll": "DSOUND.dll",
+   "funcs": [
+    {
+     "iat": 4255752,
+     "ordinal": 1
+    }
+   ]
+  },
+  {
+   "dll": "USER32.dll",
+   "funcs": [
+    {
+     "iat": 4255820,
+     "name": "CreateWindowExA"
+    },
+    {
+     "iat": 4255824,
+     "name": "EndDialog"
+    },
+    {
+     "iat": 4255828,
+     "name": "OffsetRect"
+    },
+    {
+     "iat": 4255832,
+     "name": "ClientToScreen"
+    },
+    {
+     "iat": 4255836,
+     "name": "GetSystemMetrics"
+    },
+    {
+     "iat": 4255840,
+     "name": "SetCursor"
+    },
+    {
+     "iat": 4255844,
+     "name": "DestroyWindow"
+    },
+    {
+     "iat": 4255848,
+     "name": "ShowWindow"
+    },
+    {
+     "iat": 4255852,
+     "name": "SystemParametersInfoA"
+    },
+    {
+     "iat": 4255856,
+     "name": "GetClientRect"
+    },
+    {
+     "iat": 4255860,
+     "name": "RegisterClassA"
+    },
+    {
+     "iat": 4255864,
+     "name": "MessageBoxA"
+    },
+    {
+     "iat": 4255868,
+     "name": "DispatchMessageA"
+    },
+    {
+     "iat": 4255872,
+     "name": "DefWindowProcA"
+    },
+    {
+     "iat": 4255876,
+     "name": "PeekMessageA"
+    },
+    {
+     "iat": 4255880,
+     "name": "DialogBoxIndirectParamA"
+    },
+    {
+     "iat": 4255884,
+     "name": "SendDlgItemMessageA"
+    }
+   ]
+  },
+  {
+   "dll": "WINMM.dll",
+   "funcs": [
+    {
+     "iat": 4255892,
+     "name": "timeGetTime"
+    }
+   ]
+  }
+ ]
+}

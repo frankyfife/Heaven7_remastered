@@ -1,0 +1,22 @@
+LIBRARY h7host
+EXPORTS
+    DirectDrawCreate        = h7_DirectDrawCreate
+    DirectSoundCreate       = h7_DirectSoundCreate
+    timeGetTime             = h7_timeGetTime
+    CreateWindowExA         = h7_CreateWindowExA
+    RegisterClassA          = h7_RegisterClassA
+    DestroyWindow           = h7_DestroyWindow
+    ShowWindow              = h7_ShowWindow
+    SetCursor               = h7_SetCursor
+    GetClientRect           = h7_GetClientRect
+    ClientToScreen          = h7_ClientToScreen
+    OffsetRect              = h7_OffsetRect
+    GetSystemMetrics        = h7_GetSystemMetrics
+    SystemParametersInfoA   = h7_SystemParametersInfoA
+    PeekMessageA            = h7_PeekMessageA
+    DispatchMessageA        = h7_DispatchMessageA
+    DefWindowProcA          = h7_DefWindowProcA
+    MessageBoxA             = h7_MessageBoxA
+    DialogBoxIndirectParamA = h7_DialogBoxIndirectParamA
+    EndDialog               = h7_EndDialog
+    SendDlgItemMessageA     = h7_SendDlgItemMessageA
