@@ -1031,7 +1031,7 @@ int Export(const Args& a)
 
 } // namespace
 
-int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
+int WINAPI wWinMain(_In_ HINSTANCE inst, _In_opt_ HINSTANCE, _In_ PWSTR, _In_ int)
 {
     Args args;
     int argc = 0;

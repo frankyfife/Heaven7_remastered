@@ -109,6 +109,20 @@ static void logf_(const char *fmt, ...)
     va_end(ap);
     fflush(g_log);
 }
+/* Memory is tight in a 32 bit process at the largest picture sizes: a failed allocation ends
+   the worker with a line in its log instead of a crash somewhere later. */
+static void *h7_must(void *p)
+{
+    if (!p) {
+        logf_("out of memory\n");
+        ExitProcess(3);
+    }
+    return p;
+}
+#define malloc(n) h7_must((malloc)(n))
+#define calloc(n, size) h7_must((calloc)(n, size))
+#define _aligned_malloc(n, a) h7_must((_aligned_malloc)(n, a))
+
 
 static int env_str(const char *name, char *buf, DWORD cap)
 {
@@ -327,7 +341,7 @@ static void scene_dump(const BYTE *ctx)
     DWORD tex[64];
     int count = 0, ntex = 0, i;
     FILE *f;
-    _snprintf(path, sizeof path, "%s\\scene_%05d.bin", g_out, no++);
+    snprintf(path, sizeof path, "%s\\scene_%05d.bin", g_out, no++);
     f = fopen(path, "wb");
     if (!f) return;
     fwrite("H7SC", 1, 4, f);
@@ -375,7 +389,7 @@ static void __cdecl before_trace(BYTE *ctx)
         FILE *f;
         int i, n;
         static int vec_no;
-        _snprintf(path, sizeof path, "%s\\vec_%d.bin", g_out, vec_no++);
+        snprintf(path, sizeof path, "%s\\vec_%d.bin", g_out, vec_no++);
         f = fopen(path, "wb");
         if (f) {
             n = *(int *)(ctx + 0x98) + 1;
@@ -1207,12 +1221,12 @@ static void dump_node(BYTE *node, BYTE *layer)
           *(int *)(layer + 0x3c), *(int *)(layer + 0x40), *(int *)(layer + 0x44), *(int *)(layer + 0x48),
           *(DWORD *)(layer + 0x50), *(DWORD *)(layer + 0x54), *(void **)(node + 0x10));
     if (w > 0 && h > 0 && w <= 4096 && h <= 4096 && *(DWORD **)(node + 0x24) && *(int *)(node + 0x20) == w * 4) {
-        _snprintf(path, sizeof path, "%s\\sprite_%03d_%dx%d.bmp", g_out, g_n_tex - 1, w, h);
+        snprintf(path, sizeof path, "%s\\sprite_%03d_%dx%d.bmp", g_out, g_n_tex - 1, w, h);
         write_bmp(path, *(DWORD **)(node + 0x24), w, h);
     }
     if (w > 0 && h > 0 && w <= 4096 && h <= 8192 && *(BYTE **)(node + 0x28)) {   /* 8 bit map, raw */
         FILE *f;
-        _snprintf(path, sizeof path, "%s\\spritemap_%03d_%dx%d_s%d.raw", g_out, g_n_tex - 1, w, h, *(int *)(node + 0x20) / 4);
+        snprintf(path, sizeof path, "%s\\spritemap_%03d_%dx%d_s%d.raw", g_out, g_n_tex - 1, w, h, *(int *)(node + 0x20) / 4);
         f = fopen(path, "wb");
         if (f) { fwrite(*(BYTE **)(node + 0x28), 1, (size_t)(*(int *)(node + 0x20) / 4) * h, f); fclose(f); }
     }
@@ -1491,7 +1505,7 @@ static void on_present(FakeSurf *src)
             char path[MAX_PATH + 64];
             LARGE_INTEGER t0;
             QueryPerformanceCounter(&t0);
-            _snprintf(path, sizeof path, "%s\\frame_%05d.bmp", g_out, g_frame);
+            snprintf(path, sizeof path, "%s\\frame_%05d.bmp", g_out, g_frame);
             write_bmp(path, src->pixels, (int)src->w, (int)src->h);
             g_dump_ms += ms_since(&t0);
         }
@@ -1833,7 +1847,7 @@ static void dump_objects(const BYTE *o, int depth)
             char path[MAX_PATH + 64];
             static int idx;
             FILE *f;
-            _snprintf(path, sizeof path, "%s\\obj_%03d.bin", g_out, idx++);
+            snprintf(path, sizeof path, "%s\\obj_%03d.bin", g_out, idx++);
             f = fopen(path, "wb");
             if (f) { fwrite(o, 1, 0x200, f); fclose(f); }
         }
@@ -2102,7 +2116,7 @@ static DWORD WINAPI prof_thread(LPVOID arg)
     char path[MAX_PATH + 32];
     FILE *f;
     (void)arg;
-    _snprintf(path, sizeof path, "%s\\profile.bin", g_out);
+    snprintf(path, sizeof path, "%s\\profile.bin", g_out);
     f = fopen(path, "wb");
     if (!f) return 0;
     timeBeginPeriod(1);
@@ -2146,7 +2160,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
         g_main_tid = GetCurrentThreadId();
         if (!env_str("H7_OUT", g_out, sizeof g_out)) strcpy(g_out, ".");
         if (!env_str("H7_LOGNAME", buf, sizeof buf)) strcpy(buf, "h7host.log");
-        _snprintf(path, sizeof path, "%s\\%s", g_out, buf);
+        snprintf(path, sizeof path, "%s\\%s", g_out, buf);
         g_log = fopen(path, "w");
 
         env_str("H7_MODE", buf, sizeof buf);
@@ -2210,7 +2224,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
         if (g_mode == MODE_BENCH && env_int("H7_PROFILE", 0)) {
             DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(),
                             &g_main_thread, 0, FALSE, DUPLICATE_SAME_ACCESS);
-            CloseHandle(CreateThread(NULL, 0, prof_thread, NULL, 0, NULL));
+            { HANDLE th = CreateThread(NULL, 0, prof_thread, NULL, 0, NULL); if (th) CloseHandle(th); }
         }
     } else if (reason == DLL_PROCESS_DETACH) {
         if (g_mode == MODE_AUDIOCAP) wav_close();

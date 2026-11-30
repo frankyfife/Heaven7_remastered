@@ -1239,13 +1239,13 @@ extern "C" int h7gpu_trace(const BYTE* ctx)
         for (int step = 1; step <= 4; step *= 2) {
             pt[8] = (float)step;
             if (!setPt()) return 0;
-            const int dst = cur == 2 ? 3 : 2;
-            g_ctx->OMSetRenderTargets(1, &g_ptRtv[dst], nullptr);
+            const int to = cur == 2 ? 3 : 2;
+            g_ctx->OMSetRenderTargets(1, &g_ptRtv[to], nullptr);
             ID3D11ShaderResourceView* in[3] = {g_ptSrv[cur], g_ptSrv[1], g_ptSrv[0]};
             g_ctx->PSSetShaderResources(4, 3, in);
             g_ctx->Draw(3, 0);
             g_ctx->PSSetShaderResources(4, 3, none);
-            cur = dst;
+            cur = to;
         }
         g_ctx->OMSetRenderTargets(1, &g_rtv, nullptr);
         ID3D11ShaderResourceView* in[3] = {g_ptSrv[cur], g_ptSrv[1], g_ptSrv[0]};
